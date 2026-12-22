@@ -34,7 +34,8 @@ export function organRenderer({ canvas }: { canvas: unknown }) {
   const mvp = new Matrix4(),
     normal = new Matrix3(),
     v = new Vector3(),
-    color = new Color();
+    color = new Color(),
+    emission = new Color();
   const light = new Vector3(-0.45, 0.68, 0.64).normalize();
   let verts = new Float32Array(0);
   function draw(mesh: Mesh, camera: Camera, glass: boolean) {
@@ -53,6 +54,8 @@ export function organRenderer({ canvas }: { canvas: unknown }) {
     normal.getNormalMatrix(mesh.matrixWorld);
     if (verts.length < p.count * 6) verts = new Float32Array(p.count * 6);
     const a = verts;
+    if (mat.emissive)
+      emission.copy(mat.emissive).multiplyScalar(mat.emissiveIntensity);
     for (let i = 0; i < p.count; i++) {
       const k = i * 6;
       v.fromBufferAttribute(p, i).applyMatrix4(mvp);
@@ -72,8 +75,7 @@ export function organRenderer({ canvas }: { canvas: unknown }) {
         color.b *= tint.getZ(i);
       }
       color.multiplyScalar(diff).addScalar(gloss);
-      if (mat.emissive)
-        color.add(mat.emissive.clone().multiplyScalar(mat.emissiveIntensity));
+      if (mat.emissive) color.add(emission);
       color.convertLinearToSRGB();
       a[k + 3] = color.r * 255;
       a[k + 4] = color.g * 255;
