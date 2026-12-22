@@ -1,0 +1,244 @@
+.met-lab {
+  --met-teal: #037760;
+  --met-gold: #a6550a;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.dark .met-lab {
+  --met-teal: #6de1bf;
+  --met-gold: #ffb164;
+}
+.met-top,
+.met-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 20px;
+  flex-wrap: wrap;
+}
+.met-top {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.met-top span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.met-svg {
+  width: 100%;
+  max-height: 620px;
+  display: block;
+  padding: 8px 1%;
+  background: radial-gradient(
+      color-mix(in srgb, var(--muted) 12%, transparent) 0.8px,
+      transparent 0.8px
+    )
+    0 0/17px 17px;
+}
+.met-svg text {
+  fill: var(--ink);
+  font-weight: 610;
+  font-size: 16px;
+  text-anchor: middle;
+}
+.met-svg text.met-note {
+  font-size: 15px;
+  fill: var(--muted);
+  font-weight: 450;
+}
+.met-hot {
+  cursor: pointer;
+}
+.met-hit {
+  stroke: transparent;
+  fill: transparent;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+.met-hot:hover .met-hit,
+.met-hot:focus-visible .met-hit,
+.met-hot[aria-pressed="true"] .met-hit {
+  fill: color-mix(in srgb, var(--soft) 82%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.met-foot {
+  border-top: 1px solid var(--line);
+}
+.met-foot .btn {
+  padding: 9px 11px;
+}
+.met-dots {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+  min-width: 95px;
+  max-width: 200px;
+  margin-left: auto;
+}
+.met-dots button {
+  flex: 1;
+  padding: 13px 0;
+}
+.met-dots button::before {
+  content: "";
+  height: 5px;
+  display: block;
+  background: var(--line);
+  border-radius: 3px;
+}
+.met-dots button:hover::before,
+.met-dots button[aria-current]::before {
+  background: var(--accent);
+}
+.met-phase,
+.met-experiment {
+  padding: 21px;
+}
+.met-phase small {
+  display: block;
+  font-size: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 640;
+  letter-spacing: 0.09em;
+  margin-bottom: 4px;
+}
+.met-phase strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 590;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 12px 14px;
+  line-height: 1.6;
+  margin: 12px 0;
+  color: var(--accent);
+}
+.met-phase {
+  animation: metShow 0.24s ease-out;
+}
+@keyframes metShow {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+}
+.met-experiment {
+  border-top: 1px solid var(--line);
+}
+.met-experiment label {
+  display: block;
+  font-weight: 520;
+  font-size: 13px;
+  margin: 14px 0 7px;
+}
+.met-experiment input[type="range"],
+.met-experiment select {
+  width: 100%;
+  display: block;
+  margin-top: 9px;
+}
+.met-experiment output {
+  float: right;
+  font-weight: 670;
+  font-size: 16px;
+  color: var(--accent);
+}
+.met-experiment select:disabled {
+  opacity: 0.55;
+}
+.met-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-top: 16px;
+}
+.met-ledger div:last-child {
+  color: var(--met-teal);
+}
+.met-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+.met-experiment .btn {
+  margin-top: 16px;
+  width: 100%;
+}
+@media (max-width: 1000px) {
+  .met-lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .met-svg {
+    max-height: 540px;
+  }
+}
+@media (max-width: 550px) {
+  .met-top,
+  .met-foot,
+  .met-phase,
+  .met-experiment {
+    padding: 14px;
+  }
+  .met-svg {
+    padding: 4px 0;
+  }
+  .met-foot {
+    gap: 6px;
+  }
+  .met-dots {
+    max-width: none;
+    min-width: 100%;
+  }
+  .met-foot {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .met-phase {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .met-flow path {
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-dasharray: 6 3;
+    animation: metFlow 1.4s linear infinite;
+  }
+}
+@keyframes metFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+.met-view {
+  overflow: auto;
+  max-width: 100%;
+}
+.met-large .met-svg {
+  min-width: max(145%, 620px);
+  max-height: none;
+}
+.met-large {
+  max-height: 70vh;
+}
+.met-lab .met-caption {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  padding: 7px 14px 14px;
+}
+.met-paper {
+  min-width: 0;
+}
+.met-top .met-zoom {
+  font-size: 12px;
+  padding: 7px 10px;
+}

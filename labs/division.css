@@ -1,0 +1,276 @@
+.dv-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(266px, 30%);
+  gap: 22px 30px;
+  align-items: start;
+}
+.dv-lab {
+  overflow: hidden;
+}
+.dv-canvas {
+  background:
+    radial-gradient(
+        circle at 1px 1px,
+        color-mix(in srgb, var(--muted) 12%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 19px 19px,
+    var(--bg);
+  padding: 18px 22px;
+}
+.dv-head,
+.dv-buttons,
+.dv-track,
+.dv-legend,
+.dv-legend span,
+.dv-info label {
+  display: flex;
+  align-items: center;
+}
+.dv-head,
+.dv-track,
+.dv-buttons {
+  justify-content: space-between;
+}
+.dv-head {
+  font-size: 15px;
+}
+.dv-head span {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.dv-scene {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-height: clamp(300px, 45vh, 550px);
+}
+.dv-legend {
+  gap: 9px 22px;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+.dv-legend span {
+  gap: 7px;
+}
+.dv-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.dv-controls {
+  border-top: 1px solid var(--line);
+  padding: 7px 20px 16px;
+}
+.dv-track {
+  padding: 0 0 6px;
+}
+.dv-track button {
+  padding: 13px 2px;
+  flex: auto;
+}
+.dv-track i {
+  display: block;
+  height: 5px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.dv-track .dv-reached i,
+.dv-track button:hover i {
+  background: var(--accent);
+}
+.dv-track [aria-current] i {
+  box-shadow: 0 0 0 3px var(--soft);
+}
+.dv-buttons {
+  gap: 7px;
+}
+.dv-buttons .iconbtn {
+  margin-right: auto;
+}
+.dv-buttons select {
+  margin-left: auto;
+  font-size: 13px;
+}
+.dv-buttons .btn.primary {
+  min-width: 96px;
+}
+.dv-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 5px 0;
+  min-width: 0;
+}
+.dv-info > select {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.dv-info p,
+.dv-note,
+.dv-options small {
+  color: var(--muted);
+}
+.dv-count {
+  color: var(--accent);
+  padding: 11px 12px;
+  background: var(--soft);
+  font-weight: 600;
+  border-radius: 8px;
+}
+.dv-options {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0 3px;
+  border-top: 1px solid var(--line);
+}
+.dv-options small,
+.dv-note {
+  font-size: 13px;
+}
+.dv-info label {
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dv-info input[type="checkbox"] {
+  height: 16px;
+  width: 16px;
+  flex: none;
+  cursor: pointer;
+}
+.dv-note {
+  grid-column: 1/-1;
+  max-width: 1100px;
+}
+.dv-range {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 8px;
+}
+.dv-range input {
+  width: 100%;
+}
+.dv-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  text-align: center;
+  margin: auto 0;
+}
+.dv-compare {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 25px;
+  padding-block: 30px;
+}
+.dv-figures svg {
+  margin: 24px auto;
+  max-width: 100%;
+  width: min(100%, 345px);
+}
+.dv-figures figcaption {
+  display: grid;
+  font-size: 13px;
+  color: var(--muted);
+  gap: 4px;
+}
+.dv-figures strong {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+@media (max-width: 1050px) {
+  .dv-wrap {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .dv-info {
+    gap: 12px;
+  }
+  .dv-info select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .dv-canvas,
+  .dv-controls {
+    padding: 12px;
+  }
+  .dv-controls {
+    padding-top: 2px;
+  }
+  .dv-legend {
+    font-size: 11px;
+    gap: 8px 12px;
+  }
+  .dv-buttons .btn.primary {
+    min-width: 0;
+  }
+  .dv-buttons .btn.primary span {
+    display: none;
+  }
+  .dv-buttons .btn,
+  .dv-buttons .iconbtn,
+  .dv-buttons select {
+    padding: 8px;
+  }
+  .dv-figures h3,
+  .dv-figures strong {
+    font-size: 14px;
+  }
+  .dv-figures figcaption {
+    font-size: 12px;
+  }
+  .dv-figures {
+    gap: 8px;
+  }
+}
+.dv-wrap > * {
+  min-width: 0;
+}
+.dv-track button:focus-visible {
+  border-radius: 6px;
+}
+@media (max-width: 560px) {
+  .dv-scene {
+    width: 106%;
+    margin-inline: -3%;
+  }
+  .dv-scene text {
+    font-size: 18px;
+  }
+  .dv-buttons {
+    gap: 5px;
+  }
+  .dv-track button {
+    padding-block: 17px;
+  }
+}
+@media (max-width: 360px) {
+  .dv-buttons {
+    gap: 3px;
+  }
+  .dv-buttons .btn,
+  .dv-buttons .iconbtn,
+  .dv-buttons select {
+    padding: 7px;
+  }
+}
+.present .dv-head,
+.present .dv-count {
+  font-size: 18px;
+}
+.present .dv-legend,
+.present .dv-options small {
+  font-size: 15px;
+}

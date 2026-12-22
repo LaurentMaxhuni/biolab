@@ -1,0 +1,150 @@
+.bquiz {
+  max-width: 860px;
+  margin: auto;
+  display: grid;
+  gap: 18px;
+}
+.bquiz section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: clamp(16px, 3vw, 32px);
+  gap: 18px;
+  min-width: 0;
+}
+.bquiz h2 {
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+.bquiz p,
+.bq-row span {
+  color: var(--muted);
+}
+.bquiz .bq-controls,
+.bq-row {
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+}
+.bq-controls label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: min(100%, 180px);
+  font-size: 13px;
+  font-weight: 560;
+}
+.bq-controls select {
+  width: 100%;
+  height: 40px;
+}
+.bq-controls .btn {
+  height: 40px;
+}
+.bquiz .btn {
+  align-self: end;
+}
+.bq-row {
+  align-items: center;
+  font-size: 13px;
+}
+.bquiz progress {
+  width: 100%;
+  height: 7px;
+  background: var(--bg);
+  accent-color: var(--accent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bquiz progress::-webkit-progress-bar {
+  background: var(--bg);
+}
+.bquiz progress::-webkit-progress-value {
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+.bq-answers {
+  display: grid;
+  gap: 10px;
+}
+.bq-answers button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 530;
+  opacity: 1;
+}
+.bq-answers button span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  background: var(--bg);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bq-answers svg {
+  margin-left: auto;
+}
+.bq-answers button:hover:enabled {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.bq-answers button.right {
+  border-color: #169667;
+  background: #16a57112;
+}
+.bq-answers button.right svg {
+  color: #169667;
+}
+.bq-answers button.wrong {
+  border-color: #dc6055;
+  background: #dc605513;
+}
+.bq-answers button.wrong svg {
+  color: #dc6055;
+}
+.bq-feedback {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 10px;
+  line-height: 1.65;
+}
+.bq-feedback p {
+  margin-top: 6px;
+  color: var(--ink);
+}
+.bq-stat {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 14px;
+  font-size: 13px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.bq-stat progress {
+  display: block;
+  margin-top: 7px;
+}
+@media (max-width: 520px) {
+  .bq-stat {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .bquiz .bq-controls .btn {
+    width: 100%;
+  }
+}

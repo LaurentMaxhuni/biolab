@@ -1,0 +1,324 @@
+.ev-root {
+  --ev-teal: #018679;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.dark .ev-root {
+  --ev-teal: #40d9c0;
+}
+.ev-sim {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(268px, 29%, 390px);
+  gap: 18px;
+}
+.ev-scene {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ev-row,
+.ev-buttons,
+.ev-counts,
+.ev-counts > div,
+.ev-legend,
+.ev-options button,
+.ev-notes summary {
+  display: flex;
+  align-items: center;
+}
+.ev-row,
+.ev-notes summary {
+  justify-content: space-between;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.ev-scene > .ev-row {
+  padding: 14px 18px;
+}
+.ev-scene h3 {
+  font-size: 19px;
+}
+.ev-buttons {
+  gap: 7px;
+}
+.ev-buttons .btn {
+  padding: 8px 10px;
+  gap: 5px;
+  white-space: nowrap;
+}
+.ev-buttons .btn.primary {
+  min-width: 91px;
+}
+.ev-wood {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d4d4c5;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+.ev-wood-dark {
+  background: #323636;
+}
+.ev-wood svg.ev-bark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.ev-wood > svg:last-child {
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+  filter: drop-shadow(1px 2px 1.4px #191b2080);
+}
+.ev-wood use {
+  transition:
+    fill 0.32s,
+    stroke 0.32s;
+}
+.ev-counts {
+  justify-content: space-evenly;
+  padding: 15px 8px;
+  gap: 8px;
+}
+.ev-counts > div {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ev-counts b {
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 620;
+}
+.ev-controls {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.ev-controls label,
+.ev-options,
+.ev-controls legend {
+  font-size: 13px;
+  font-weight: 550;
+}
+.ev-controls label b {
+  float: right;
+  color: var(--accent);
+}
+.ev-controls input {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+.ev-options {
+  display: flex;
+  gap: 7px;
+  margin-top: 7px;
+}
+.ev-options button {
+  flex: 1;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: max-content;
+}
+.ev-options button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--soft);
+}
+.ev-options span {
+  width: 13px;
+  height: 13px;
+  display: block;
+  border-radius: 50%;
+  border: 1px solid #83867860;
+}
+.ev-controls p,
+.ev-measures p,
+.ev-scene p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ev-scene p {
+  padding: 0 16px 14px;
+}
+.ev-controls > .btn {
+  margin-top: auto;
+}
+.ev-chart,
+.ev-measures {
+  padding: 20px 22px;
+  min-width: 0;
+}
+.ev-chart > .ev-row {
+  margin-bottom: 12px;
+}
+.ev-legend {
+  font-size: 13px;
+  gap: 16px;
+  color: var(--accent);
+}
+.ev-legend b {
+  font-weight: 620;
+}
+.ev-legend b::before {
+  content: "";
+  display: inline-block;
+  margin-right: 5px;
+  border-top: 2px solid currentColor;
+  vertical-align: middle;
+  width: 19px;
+}
+.ev-legend b + b {
+  color: var(--ev-teal);
+}
+.ev-legend b + b::before {
+  border-top-style: dashed;
+}
+.ev-axis {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ev-tooltip.box {
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  box-shadow: 0 4px 14px #0001;
+}
+.ev-measures p {
+  margin: 12px 0;
+}
+.ev-scroll {
+  max-height: 380px;
+  overflow: auto;
+}
+.ev-scroll table {
+  font-size: 13px;
+  text-align: right;
+  width: 100%;
+  white-space: nowrap;
+}
+.ev-scroll th,
+.ev-scroll td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ev-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  font-weight: 600;
+}
+.ev-scroll tbody tr:hover {
+  background: var(--soft);
+}
+.ev-notes {
+  padding: 0 22px;
+}
+.ev-notes[open] {
+  padding-bottom: 19px;
+}
+.ev-notes summary {
+  cursor: pointer;
+  padding: 17px 0;
+  font-weight: 600;
+}
+.ev-notes summary::-webkit-details-marker {
+  display: none;
+}
+.ev-notes[open] svg {
+  transform: rotate(180deg);
+}
+.ev-notes p {
+  max-width: 94ch;
+  color: var(--muted);
+}
+.ev-notes strong {
+  color: var(--ink);
+}
+.ev-notes p + p,
+.ev-formula {
+  margin-top: 11px;
+}
+.ev-formula {
+  padding: 12px 15px;
+  background: var(--bg);
+  border-radius: 7px;
+  margin-bottom: 11px;
+}
+.present .ev-root :is(label, legend, summary, .ev-legend) {
+  font-size: 17px;
+}
+@container (max-width:785px) {
+  .ev-sim {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ev-controls {
+    gap: 14px;
+    padding: 17px;
+  }
+}
+@container (max-width:465px) {
+  .ev-chart,
+  .ev-measures {
+    padding: 15px 12px;
+  }
+  .ev-scene > .ev-row {
+    padding: 12px;
+    gap: 7px;
+  }
+  .ev-scene h3 {
+    font-size: 15px;
+  }
+  .ev-buttons {
+    gap: 4px;
+  }
+  .ev-buttons .btn {
+    padding: 7px 8px;
+  }
+  .ev-buttons .btn.primary {
+    min-width: 0;
+  }
+  .ev-counts {
+    padding: 10px 4px;
+    gap: 5px;
+  }
+  .ev-counts svg {
+    width: 23px;
+  }
+  .ev-counts > div {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .ev-counts b {
+    font-size: 14px;
+  }
+  .ev-notes {
+    padding: 0 14px;
+  }
+}
+.ev-prediction {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.ev-prediction strong {
+  color: var(--ink);
+}

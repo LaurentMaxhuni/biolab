@@ -1,0 +1,328 @@
+.mol-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(278px, 29%, 362px);
+  gap: 20px;
+  align-items: stretch;
+}
+.mol-grid > * {
+  min-width: 0;
+}
+.mol .mol-scene,
+.mol .mol-detail {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 1.6vw, 26px);
+  gap: 16px;
+}
+.mol .mol-detail {
+  gap: 14px;
+}
+.mol .mol-detail p {
+  color: var(--muted);
+}
+.mol .mol-detail b {
+  color: var(--ink);
+}
+.mol .mol-detail hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 3px 0;
+}
+.mol .mol-detail .btn:last-child:not(.mol-tools .btn) {
+  margin-top: auto;
+}
+.mol .mol-detail svg {
+  width: 100%;
+  max-height: 124px;
+}
+.mol .mol-tools,
+.mol .mol-key,
+.mol .mol-form {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.mol .mol-tools > :first-child {
+  margin-right: auto;
+}
+.mol .mol-tools span,
+.mol-caption,
+.mol-note,
+.mol .mol-key,
+.mol .mol-form label,
+.mol .mol-proj label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mol .mol-tools .btn {
+  padding: 8px 10px;
+}
+.mol .mol-tools .btn[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.mol button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.mol .mol-key {
+  gap: 10px 17px;
+}
+.mol .mol-key span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mol .mol-key i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.mol .mol-canvas {
+  position: relative;
+  min-height: 345px;
+  flex: 1;
+  cursor: grab;
+  overflow: hidden;
+  background: radial-gradient(var(--line) 0.85px, transparent 0.9px) center/19px
+    19px;
+}
+.mol .mol-canvas:active {
+  cursor: grabbing;
+}
+.mol .mol-canvas > div {
+  position: absolute !important;
+  inset: 0;
+}
+.mol .mol-proj {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mol .mol-proj svg {
+  min-height: 0;
+  flex: 1;
+  width: 100%;
+}
+.mol .mol-proj label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mol .mol-note {
+  grid-column: 1/-1;
+  max-width: 108ch;
+  line-height: 1.6;
+}
+.mol .mol-caption {
+  text-align: center;
+  line-height: 1.5;
+}
+.mol .mol-seq {
+  display: grid;
+  gap: 5px;
+}
+.mol .mol-seq > div {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, 1.2vw, 16px);
+  font-weight: 700;
+}
+.mol .mol-seq button {
+  background: var(--bg);
+  flex: 1;
+  min-width: 0;
+  line-height: 32px;
+  border-radius: 5px;
+}
+.mol .mol-seq button:hover,
+.mol .mol-seq button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  background: var(--soft);
+}
+.mol .mol-seq span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.mol .mol-diagram {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  overflow: auto;
+}
+.mol .mol-diagram svg {
+  width: 100%;
+  max-height: 440px;
+  min-width: 420px;
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.mol .mol-steps input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.mol input {
+  accent-color: var(--accent);
+}
+.mol summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 500;
+}
+.mol details p {
+  margin-top: 10px;
+}
+.mol .mol-form {
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+.mol .mol-form label {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+.mol .mol-form select {
+  width: 100%;
+  min-width: 104px;
+  color: var(--ink);
+}
+.mol .mol-codons {
+  display: grid;
+  gap: 5px;
+}
+.mol .mol-codons > div {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  background: var(--bg);
+  font-size: clamp(12px, 1.2vw, 16px);
+  border-radius: 7px;
+  padding: 10px 0 0;
+  font-weight: 600;
+}
+.mol .mol-codons > div.mol-affected {
+  box-shadow: 0 0 0 1.5px var(--accent);
+  background: var(--soft);
+}
+.mol .mol-codons span {
+  color: white;
+  background: #7554b7;
+  border-radius: 0 0 7px 7px;
+  padding: 6px 0;
+  font-weight: 500;
+  font-size: 13px;
+}
+.dark .mol .mol-seq button,
+.dark .mol .mol-codons b {
+  filter: brightness(1.4);
+}
+.mol .mol-fade {
+  animation: molIn 0.5s ease-out;
+}
+@keyframes molIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 1070px) {
+  .mol-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .mol .mol-canvas {
+    min-height: 315px;
+  }
+  .mol .mol-codons {
+    gap: 3px;
+  }
+  .mol .mol-codons span {
+    font-size: 11px;
+  }
+  .mol .mol-seq > div {
+    gap: 1px;
+    font-size: 11px;
+  }
+  .mol .mol-seq span {
+    font-size: 10px;
+  }
+  .mol .mol-tools {
+    font-size: 13px;
+  }
+  .mol .mol-tools .btn {
+    padding: 7px 8px;
+  }
+  .mol .mol-diagram {
+    display: block;
+  }
+  .mol .mol-diagram svg {
+    min-width: 386px;
+  }
+  .mol .mol-scene,
+  .mol .mol-detail {
+    gap: 13px;
+  }
+}
+.dark
+  .mol-diagram
+  text:not([fill="white"]):not([fill="var(--ink)"]):not([fill="var(--muted)"]) {
+  filter: brightness(1.42);
+}
+.present .mol .mol-seq button {
+  font-size: clamp(11px, 1.35vw, 18px);
+}
+.present .mol .mol-note,
+.present .mol .mol-caption,
+.present .mol .mol-key {
+  font-size: 15px;
+}
+@media (max-width: 460px) {
+  .mol .mol-diagram svg {
+    min-width: 0;
+    width: 100%;
+  }
+  .mol .mol-diagram svg text {
+    font-weight: 700;
+  }
+  .mol .mol-scene,
+  .mol .mol-detail {
+    padding: 12px;
+  }
+  .mol .mol-form label {
+    min-width: 124px;
+  }
+  .mol .mol-form select {
+    min-width: 0;
+  }
+  .mol .mol-steps .mol-tools {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mol .mol-diagram * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.mol .mol-tools .mol-zoom {
+  display: none;
+}
+@media (max-width: 680px) {
+  .mol .mol-tools .mol-zoom {
+    display: inline-flex;
+  }
+  .mol .mol-diagram.mol-expanded svg {
+    width: 680px;
+    min-width: 680px;
+  }
+}

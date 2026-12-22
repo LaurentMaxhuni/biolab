@@ -1,0 +1,255 @@
+.cellview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 26%, 365px);
+  gap: 20px;
+  min-height: clamp(565px, calc(100dvh - 250px), 870px);
+}
+.cellscene {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--muted) 18%, transparent) 0.8px,
+        transparent 1px
+      )
+      0 0/18px 18px,
+    color-mix(in srgb, var(--soft) 32%, var(--panel));
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.viewport {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.slide {
+  position: relative;
+  width: min(100cqw, calc((100cqh - 95px) * 1.333));
+  aspect-ratio: 4/3;
+}
+.cellart,
+.callout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.callout {
+  pointer-events: none;
+}
+.piece:hover {
+  filter: brightness(1.07);
+}
+.cellheads,
+.scenefoot {
+  position: absolute;
+  left: 17px;
+  right: 17px;
+  z-index: 2;
+  pointer-events: none;
+}
+.cellheads > *,
+.scenefoot > * {
+  pointer-events: auto;
+}
+.cellheads {
+  top: 16px;
+}
+.scenefoot {
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11.5px;
+  gap: 4px;
+}
+.cellseg,
+.cellheads .btn {
+  box-shadow: 0 2px 4px #112b4b08;
+  font-size: 12px;
+}
+.cellseg {
+  background: var(--panel);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  gap: 3px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cellseg button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+.cellseg button:hover,
+.cellseg button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.scenefoot .cellseg button {
+  padding: 7px;
+}
+.scenefoot .cellseg button:last-child {
+  border-left: 1px solid var(--line);
+}
+.switch {
+  width: 26px;
+  height: 16px;
+  border-radius: 16px;
+  background: var(--muted);
+  padding: 3px;
+}
+.switch:after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: white;
+}
+.switch.on {
+  background: #2463e7;
+}
+.switch.on:after {
+  margin-left: auto;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(10px, 1.63cqw, 15px);
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 0.42em 0.8em;
+  font-weight: 570;
+  box-shadow: 0 2px 7px #14366512;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.pin.active,
+.pin:hover {
+  background: #235fe4;
+  color: white;
+  border-color: #235fe4;
+}
+.cellinfo {
+  display: flex;
+  flex-direction: column;
+  padding: 17px 22px 21px;
+}
+.cellinfo > .ends {
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.cellinfo > .ends .rowx {
+  gap: 2px;
+}
+.detail {
+  animation: enter 0.23s ease-out;
+}
+.detail > svg {
+  margin: 12px auto 0;
+  width: 115px;
+}
+.detail h2 {
+  text-align: center;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+.detail h3 {
+  font-size: 13px;
+  margin: 15px 0 4px;
+}
+.detail p {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.cellfact {
+  display: flex;
+  gap: 8px;
+  padding: 13px 12px;
+  background: var(--soft);
+  border-radius: 9px;
+  color: var(--accent);
+  font-size: 13px;
+  margin: 20px 0;
+}
+.cellinfo > .btn {
+  margin-top: auto;
+  color: var(--accent);
+}
+.bigcell {
+  position: fixed;
+  inset: 0;
+  background: var(--panel);
+  padding: 16px;
+  z-index: 48;
+  overflow: auto;
+  min-height: 0;
+}
+@media (max-width: 900px) {
+  .cellview {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  .cellscene {
+    height: clamp(390px, 90vw, 650px);
+  }
+  .detail > svg {
+    float: right;
+    margin: 5px;
+    width: 86px;
+  }
+  .detail h2 {
+    text-align: left;
+    margin-top: 14px;
+  }
+  .bigcell {
+    display: block;
+  }
+  .bigcell .cellscene {
+    height: 90dvh;
+  }
+}
+@media (max-width: 550px) {
+  .cellheads,
+  .scenefoot {
+    left: 7px;
+    right: 7px;
+  }
+  .cellheads .btn,
+  .cellseg button {
+    padding: 7px;
+    gap: 4px;
+  }
+  .pin {
+    font-size: clamp(8px, 2.5cqw, 11px);
+    padding: 4px;
+  }
+  .scenefoot {
+    font-size: 10px;
+  }
+  .cellheads .rowx {
+    gap: 2px;
+  }
+  .cellheads {
+    top: 9px;
+  }
+  .scenefoot {
+    bottom: 9px;
+  }
+  .pin[style*="13.375%"] {
+    margin-left: 6px;
+  }
+}
