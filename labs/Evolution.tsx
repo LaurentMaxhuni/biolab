@@ -1,7 +1,6 @@
 "use client";
 import { memo, useEffect, useState } from "react";
 import {
-  Download,
   Pause,
   Play,
   Plus,
@@ -10,23 +9,12 @@ import {
   ChevronDown,
 } from "lucide-react";
 import {
-  LineChart,
-  ResponsiveContainer,
-  Line,
-  YAxis,
-  XAxis,
-  CartesianGrid,
-  Tooltip,
-} from "recharts";
-import {
   expectation,
   maxGeneration,
   nextTrial,
   startTrial,
   type Environment,
   type Genotype,
-  type Row,
-  type Trial,
 } from "./evolutionModel";
 import "./evolution.css";
 
@@ -170,185 +158,6 @@ const Habitat = memo(function Habitat({
     </div>
   );
 });
-
-function HistoryChart({ data, expected }: { data: Row[]; expected: number }) {
-  const row = data[data.length - 1];
-  return (
-    <div className="box ev-chart">
-      <div className="ev-row">
-        <h3>Frekuenca e aleleve</h3>
-        <div className="ev-legend">
-          <b>A · {pct(row.p)}</b>
-          <b>a · {pct(row.q)}</b>
-        </div>
-      </div>
-      <div style={{ height: 170 }}>
-        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-          <LineChart
-            data={data}
-            margin={{ top: 10, right: 16, bottom: 0, left: 0 }}
-            accessibilityLayer={false}
-          >
-            <CartesianGrid
-              stroke="var(--line)"
-              vertical={false}
-              strokeDasharray="3 3"
-            />
-            <XAxis
-              type="number"
-              dataKey="t"
-              domain={[0, Math.max(10, row.t)]}
-              allowDecimals={false}
-              stroke="var(--muted)"
-              tickLine={false}
-              axisLine={false}
-              fontSize={11}
-            />
-            <YAxis
-              width={39}
-              domain={[0, 100]}
-              stroke="var(--muted)"
-              ticks={[0, 25, 50, 75, 100]}
-              tickFormatter={pct}
-              tickLine={false}
-              axisLine={false}
-              fontSize={11}
-            />
-            <Tooltip
-              content={({ payload }) => {
-                const r: Row = payload?.[0]?.payload;
-                return r ? (
-                  <div className="ev-tooltip box">
-                    <b>Brezi {r.t}</b>
-                    <div>
-                      A = {pct(r.p)} · a = {pct(r.q)}
-                    </div>
-                    {r.t > 0 && (
-                      <div>
-                        {bark(r.dark)} · s = {pct(r.selection)}
-                      </div>
-                    )}
-                  </div>
-                ) : null;
-              }}
-            />
-            <Line
-              dataKey="p"
-              stroke="var(--accent)"
-              isAnimationActive={false}
-              strokeWidth={2.4}
-              dot={row.t < 16 ? { r: 3 } : false}
-            />
-            <Line
-              dataKey="q"
-              stroke="var(--ev-teal)"
-              isAnimationActive={false}
-              strokeWidth={2.4}
-              dot={row.t < 16 ? { r: 2 } : false}
-              strokeDasharray="6 3"
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-      <div className="ev-axis">Brezi</div>
-      {row.t < maxGeneration && (
-        <p className="ev-prediction">
-          Për brezin {row.t + 1} pritet{" "}
-          <strong>A = {pct(expected * 100)}</strong>. Kampionimi i rastësishëm
-          mund ta ndryshojë rezultatin.
-        </p>
-      )}
-    </div>
-  );
-}
-
-function download(history: Row[]) {
-  const data = history.map((r) =>
-    [
-      r.t,
-      r.AA,
-      r.Aa,
-      r.aa,
-      r.p,
-      r.q,
-      ...(r.t
-        ? [bark(r.dark), r.selection, r.mutation, r.changes]
-        : ["", "", "", ""]),
-    ].join(","),
-  );
-  const url = URL.createObjectURL(
-    new Blob(
-      [
-        "\uFEFFBrezi,AA,Aa,aa,A (%),a (%),Lëvorja,s (%),μ (%),Mutacione\r\n" +
-          data.join("\r\n"),
-      ],
-      { type: "text/csv;charset=utf-8;" },
-    ),
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "BioLab-Evolucioni.csv";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
-
-function Measurements({ history }: { history: Row[] }) {
-  return (
-    <section className="box ev-measures">
-      <div className="ev-row">
-        <h3>Regjistri i brezave</h3>
-        <button className="btn" onClick={() => download(history)}>
-          <Download size={15} /> Shkarko CSV
-        </button>
-      </div>
-      <p>
-        Kushtet në çdo rresht janë ato që prodhuan atë brez. Brezi 0 është
-        popullata fillestare.
-      </p>
-      <div className="ev-scroll">
-        <table>
-          <thead>
-            <tr>
-              {[
-                "Brezi",
-                "AA",
-                "Aa",
-                "aa",
-                "A",
-                "a",
-                "Lëvorja",
-                "Seleksioni (s)",
-                "Mutacioni (μ)",
-                "Mutacione",
-              ].map((h) => (
-                <th key={h}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {history
-              .slice()
-              .reverse()
-              .map((r) => (
-                <tr key={r.t}>
-                  <th>{r.t}</th>
-                  <td>{r.AA}</td>
-                  <td>{r.Aa}</td>
-                  <td>{r.aa}</td>
-                  <td>{pct(r.p)}</td>
-                  <td>{pct(r.q)}</td>
-                  <td>{r.t ? bark(r.dark) : "—"}</td>
-                  <td>{r.t ? pct(r.selection) : "—"}</td>
-                  <td>{r.t ? pct(r.mutation) : "—"}</td>
-                  <td>{r.t ? r.changes : "—"}</td>
-                </tr>
-              ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
 
 export default function Evolution({
   tab,
@@ -541,8 +350,6 @@ export default function Evolution({
           </section>
         </div>
       )}
-      <HistoryChart data={history} expected={afterMutation} />
-      {!!tab && <Measurements history={history} />}
       <details className="box ev-notes" open={!!tab} key={tab}>
         <summary>
           Si funksionon modeli? <ChevronDown size={17} />

@@ -42,7 +42,7 @@ export const tabs = [
   ["ADN-ja 3D", "Replikimi", "Sinteza e proteinave", "Mutacionet"],
   ["Glikoliza", "Cikli i Krebsit", "Zinxhiri respirator", "Lipidet"],
   ["Mikroskopi virtual", "Krahasimi"],
-  ["Simulimi", "Të dhënat"],
+  ["Fluturat e natës"],
   ["Protokolli", "Raportet"],
   ["Kuizi", "Përparimi"],
   ...groups.map((g) => g.map((t) => t[0])),
@@ -83,7 +83,6 @@ export const lessons = [
   ],
   [
     "Ndiq disa breza dhe ndërro sfondin e mjedisit. Si ndryshon avantazhi i ngjyrës?",
-    "Krahaso frekuencën e alelit me përqindjen e individëve të errët.",
     "Përzgjedhja vepron mbi fenotipin. Riprodhimi i pabarabartë ndryshon frekuencat alelike. Në popullata të vogla vepron edhe zhvendosja gjenetike.",
   ],
   [

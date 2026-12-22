@@ -298,22 +298,23 @@ function Experiment({ t, record }: { t: Trait; record: Props["record"] }) {
           ))}
         </div>
         {t === "poly" ? (
-          <div className="gen-hist">
-            {Array.from({ length: 7 }, (_, i) => {
-              const p = cells.filter((c) => c.trait === String(i)).length / 64;
-              return (
-                <div key={i} data-dim={!!filter && filter !== String(i)}>
-                  <b>{pct(p)}</b>
-                  <i
-                    style={{
-                      height: p * 175,
-                      background: "hsl(265 68% " + (85 - i * 9) + "%)",
-                    }}
-                  />
-                  <span>{i}</span>
-                </div>
-              );
-            })}
+          <div className="gen-pigments">
+            {cells.map((c, i) => (
+              <button
+                key={i}
+                title={fmt(c.gene) + " · " + c.trait + " njësi"}
+                aria-label={fmt(c.gene) + " · " + c.trait + " njësi"}
+                aria-pressed={filter === c.trait}
+                style={{
+                  background:
+                    "hsl(265 68% " + (85 - Number(c.trait) * 9) + "%)",
+                }}
+                onClick={() => {
+                  Filter(filter === c.trait ? "" : c.trait);
+                  S(i);
+                }}
+              />
+            ))}
           </div>
         ) : (
           <div
@@ -360,8 +361,9 @@ function Experiment({ t, record }: { t: Trait; record: Props["record"] }) {
             <>
               <b>Njësitë e pigmentit</b>
               <p>
-                8 × 8 = 64 kombinime njësoj të mundshme të gameteve. Boshti
-                horizontal tregon sasinë e pigmentit.
+                Secila nga 64 pikat paraqet një kombinim të gameteve. Sa më e
+                errët pika, aq më shumë pigment.{" "}
+                {filter && "Përzgjedhja ka " + filter + " njësi pigmenti."}
               </p>
             </>
           ) : (
@@ -467,12 +469,6 @@ function Experiment({ t, record }: { t: Trait; record: Props["record"] }) {
                     </em>
                   )}
                 </span>
-              </div>
-              <div className="gen-track">
-                <i style={{ width: 100 * expected + "%" }} />
-              </div>
-              <div className="gen-track">
-                <i style={{ width: (100 * count) / n + "%" }} />
               </div>
             </button>
           ))}

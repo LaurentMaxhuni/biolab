@@ -25,12 +25,14 @@ const Explorer = dynamic(() => import("../labs/Explorer"));
 // Keep the original lab IDs so previously saved notes retain their titles.
 const labs = {
   0: Cell,
+  1: dynamic(() => import("../labs/Genetics")),
+  5: dynamic(() => import("../labs/Evolution")),
   2: dynamic(() => import("../labs/Molecular")),
   3: dynamic(() => import("../labs/Metabolism")),
   4: dynamic(() => import("../labs/Microscope")),
 };
 type LabId = keyof typeof labs | 9;
-const visible: LabId[] = [0, 9, 2, 3, 4];
+const visible: LabId[] = [0, 9, 1, 5, 2, 3, 4];
 type Note = { date: string; lab: number; text: string };
 type Data = {
   notes: Note[];
@@ -391,27 +393,21 @@ export default function App() {
                   "19-1-population-evolution",
                   "11-1-the-process-of-meiosis",
                   "14-3-basics-of-dna-replication",
-                ].map(
-                  (v, i) =>
-                    i !== 1 &&
-                    i !== 5 && (
-                      <a
-                        key={v}
-                        target="_blank"
-                        rel="noreferrer"
-                        href={
-                          "https://openstax.org/books/biology-2e/pages/" + v
-                        }
-                      >
-                        {i < 6
-                          ? names[i]
-                          : i === 6
-                            ? "Mejoza"
-                            : "Replikimi i ADN-së"}{" "}
-                        ↗
-                      </a>
-                    ),
-                )}
+                ].map((v, i) => (
+                  <a
+                    key={v}
+                    target="_blank"
+                    rel="noreferrer"
+                    href={"https://openstax.org/books/biology-2e/pages/" + v}
+                  >
+                    {i < 6
+                      ? names[i]
+                      : i === 6
+                        ? "Mejoza"
+                        : "Replikimi i ADN-së"}{" "}
+                    ↗
+                  </a>
+                ))}
                 <h3>Biblioteka Kombëtare e Mjekësisë</h3>
                 <a
                   href="https://www.ncbi.nlm.nih.gov/books/NBK545157/"
