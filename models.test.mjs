@@ -42,13 +42,14 @@ test("Frekuencat alelike dhe madhësia e popullatës", () => {
 });
 
 import { groups } from "./labs/topics.ts";
-test("12 modelet e biologjisë", () => {
+test("11 modelet e biologjisë", () => {
+  assert.deepEqual(groups[1].map(([title])=>title),["Zemra","Mushkëritë","Veshkat"]);
   const models=groups.flat();
-  assert.equal(models.length,12);
-  const results=[10,50,40*40/60-8,3,5.25,4.2,50,1.8,20,100,0.75,500];
+  assert.equal(models.length,11);
+  const results=[10,50,40*40/60-8,3,5.25,4.2,1.8,20,100,0.75,500];
   models.forEach(([,a,b,,,f],i)=>{
     for(const x of a.slice(1,4)) for(const y of b.slice(1,4)) assert.ok(Number.isFinite(f(x,y)));
-    const x=i===6?27:i===8?0:i===10?25:a[3];
-    assert.ok(Math.abs(f(x,i===10?4:b[3])-results[i])<1e-7);
+    const x=i===7?0:i===9?25:a[3];
+    assert.ok(Math.abs(f(x,i===9?4:b[3])-results[i])<1e-7);
   });
 });

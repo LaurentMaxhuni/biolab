@@ -124,7 +124,7 @@ const bank: Question[][] = [
       "Trigliceride nga ushqimi",
       "Oksigjen",
       "ADN",
-      "Hilomikronet janë lipoproteina që formohen në qelizat e zorrës së hollë dhe kalojnë përmes limfës në gjak. Oksigjenin e transporton kryesisht hemoglobina.",
+      "Hilomikronet janë lipoproteina që formohen në qelizat e zorrës së hollë dhe kalojnë përmes limfës në gjak.",
     ],
     [
       "Sa ATP fitohen neto nga glikoliza e tri molekulave të glukozës?",

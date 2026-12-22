@@ -17,7 +17,6 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 type V = [number, number, number];
 const red = "#db4353",
   blue = "#417acc",
-  gold = "#ffc56a",
   air = "#ffe2cd";
 function Tissue({
   at,
@@ -628,7 +627,6 @@ function FrameModel() {
 }
 
 function Anatomy({
-  result,
   tab,
   x,
   y,
@@ -656,7 +654,6 @@ function Anatomy({
       g.scale.set(1 + s, 1 + s, 1 + s);
       g.position.y = -s * 0.85;
     }
-    if (tab === 2) g.rotation.y += dt * 0.22;
   });
   return (
     <group ref={organ} key={String(detail)}>
@@ -792,32 +789,6 @@ function Anatomy({
           ))}
         </>
       )}
-      {tab === 2 &&
-        [0, 1, 2, 3].map((i) => (
-          <group key={i} rotation={[0, (i * Math.PI) / 2, 0]}>
-            <Tissue
-              at={[0, i % 2 ? 0.29 : -0.29, 0.71]}
-              size={[0.77, 0.81, 0.69]}
-              color={i % 2 ? "#aa3050" : "#ef6960"}
-            />
-            <Tissue at={[0, 0, 1.38]} size={[0.29, 0.28, 0.07]} color={gold} />
-            {result > i * 25 && (
-              <group
-                scale={Math.min(1, Math.sqrt((result - i * 25) / 25))}
-                position={[0, 0, 1.54]}
-              >
-                {[-1, 1].map((d) => (
-                  <Tissue
-                    key={d}
-                    at={[d * 0.105, 0, 0]}
-                    size={[0.14, 0.14, 0.14]}
-                    color="#79dcff"
-                  />
-                ))}
-              </group>
-            )}
-          </group>
-        ))}
     </group>
   );
 }
@@ -1080,7 +1051,7 @@ export default function Organs(p: Props) {
           intensity={4.1}
           color="#ffdecb"
         />
-        {p.tab === 3 ? (
+        {p.tab === 2 ? (
           <Renal cut={cut} paused={paused} result={p.result} />
         ) : (
           <Anatomy
@@ -1128,7 +1099,7 @@ export default function Organs(p: Props) {
             </button>
           </>
         )}
-        {p.tab === 3 && (
+        {p.tab === 2 && (
           <button className="btn" onClick={() => C(!cut)}>
             {cut ? "Pamja e jashtme" : "Shiko prerjen"}
           </button>
@@ -1153,7 +1124,7 @@ export default function Organs(p: Props) {
             <b style={{ color: "var(--accent)" }}>O₂ · e kaltër</b> / CO₂ ·
             portokalli
           </>
-        ) : p.tab === 3 ? (
+        ) : p.tab === 2 ? (
           "Arteria · e kuqe / Vena · e kaltër / Urina · e artë"
         ) : (
           "Model skematik 3D · Tërhiq për ta rrotulluar"
@@ -1167,7 +1138,6 @@ export default function Organs(p: Props) {
             detail
               ? "O₂ kalon në gjak, CO₂ kalon në alveolë."
               : "Thithja sjell O₂. Nxjerrja largon CO₂.",
-            "Pikat e kaltra paraqesin ngopjen mesatare me O₂.",
             cut
               ? "Piramidat → kupëzat → legeni renal → ureteri"
               : "Model skematik · Tërhiq për ta rrotulluar",
